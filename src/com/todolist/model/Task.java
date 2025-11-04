@@ -3,15 +3,27 @@ package com.todolist.model;
 import java.time.LocalDate;
 
 public class Task {
+    private static int countId = 0;
+    private final int id;
     private String title;
     private String description;
     private LocalDate dueDate;
-    private boolean status = false;
+    private TypeStatus status;
 
     public Task(String title, String description, LocalDate dueDate) {
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;
+        this.status = TypeStatus.PENDENTE;
+        this.id = ++countId;
+    }
+
+    public TypeStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(TypeStatus status) {
+        this.status = status;
     }
 
     @Override
@@ -19,12 +31,13 @@ public class Task {
         return """
                 ---------------------------------
                 | === Tarefa ===
+                | ID: %d
                 | Título: %s
                 | Descrição: %s
                 | Data de Entrega: %s
                 | Status: %s
                 ---------------------------------
-        """.formatted(this.title, this.description, this.dueDate, this.status);
+        """.formatted(this.id, this.title, this.description, this.dueDate, this.status);
     }
 
     public String getTitle() {
@@ -51,11 +64,7 @@ public class Task {
         this.dueDate = dueDate;
     }
 
-    public boolean isStatus() {
-        return status;
-    }
-
-    public void setStatus(boolean status) {
-        this.status = status;
+    public int getId() {
+        return id;
     }
 }
