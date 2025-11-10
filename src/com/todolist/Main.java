@@ -34,9 +34,18 @@ public class Main {
                 case 0 -> System.out.println("Saindooo... Até a próxima :D");
                 case 1 -> {
                     System.out.println("Vamos cadastrar uma nova tarefa!");
-                    System.out.println("Digite o título da tarefa: ");
-                    String title = sc.nextLine();
-                    System.out.println("Digite a descrição: ");
+                    String title = null;
+
+                    while (title == null || title.trim().isEmpty()) {
+                        System.out.println("Digite o título da tarefa: ");
+                        title = sc.nextLine();
+
+                        if(title.trim().isEmpty()) {
+                            System.out.println("O título é obrigatório... Digite algo para continuar!");
+                        }
+                    }
+
+                    System.out.println("Digite a descrição (opcional): ");
                     String description = sc.nextLine();
                     LocalDate formatedDueDate = null;
 
